@@ -1,0 +1,611 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #172033;
+    background: #f4f6fb;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background: #f4f6fb;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(50, 104, 216, 0.2);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   2. MAIN CONTAINER
+========================================= */
+
+.app-shell {
+    width: min(1250px, 94%);
+    margin: 45px auto;
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.top-header {
+    background: linear-gradient(120deg, #101d3a, #243e70);
+    color: white;
+    padding: 38px 42px;
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 15px 35px rgba(20, 40, 80, 0.15);
+    margin-bottom: 28px;
+}
+
+.top-header h1 {
+    font-size: 30px;
+    margin: 8px 0;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.header-subtitle {
+    color: #bdc9df;
+    margin: 0;
+    font-size: 14px;
+}
+
+.eyebrow {
+    color: #7183a5;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin: 0 0 8px;
+}
+
+.top-header .eyebrow {
+    color: #8da9e2;
+}
+
+.header-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+}
+
+
+/* =========================================
+   4. PANELS
+========================================= */
+
+.form-panel,
+.applications-panel {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #e9edf5;
+
+    box-shadow: 0 5px 20px rgba(30, 50, 90, 0.04);
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin: 0;
+    font-weight: 800;
+    color: #192a49;
+}
+
+.section-icon {
+    width: 40px;
+    height: 40px;
+    background: #edf3ff;
+    color: #3268d8;
+    border-radius: 12px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 25px;
+}
+
+.count-badge {
+    background: #edf3ff;
+    color: #3268d8;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   5. APPLICATION FORM
+========================================= */
+
+.application-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label,
+.toolbar label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #46536b;
+}
+
+.field input,
+.field select,
+.field textarea,
+.toolbar input,
+.toolbar select {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid #dfe5ef;
+    border-radius: 10px;
+
+    background: #fbfcfe;
+    color: #172033;
+
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.field input::placeholder,
+.toolbar input::placeholder,
+.field textarea::placeholder {
+    color: #a1aabb;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: #3976e8;
+    box-shadow: 0 0 0 3px rgba(57, 118, 232, 0.12);
+    background: white;
+}
+
+.field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.field.full-width,
+.form-actions {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================
+   6. FORM BUTTONS
+========================================= */
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.form-actions button {
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-actions button[type="submit"] {
+    background: #3268d8;
+    color: white;
+}
+
+.form-actions button[type="submit"]:hover {
+    background: #2454b9;
+    box-shadow: 0 5px 15px rgba(50, 104, 216, 0.2);
+}
+
+.form-actions button[type="reset"] {
+    background: #edf1f7;
+    color: #47546b;
+}
+
+.form-actions button[type="reset"]:hover {
+    background: #e0e6ef;
+}
+
+
+/* =========================================
+   7. SEARCH AND SORT TOOLBAR
+========================================= */
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    align-items: end;
+
+    padding: 20px;
+    background: #f8faff;
+    border: 1px solid #edf0f6;
+    border-radius: 13px;
+
+    margin-bottom: 25px;
+}
+
+.toolbar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toolbar-group button {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.clear-button {
+    background: #edf1f7;
+    color: #47546b;
+}
+
+.clear-button:hover {
+    background: #e0e6ef;
+}
+
+
+/* =========================================
+   8. JOB APPLICATION GRID
+========================================= */
+
+.jobs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.job-card {
+    padding: 22px;
+    border: 1px solid #e7ebf3;
+    border-radius: 15px;
+
+    background: white;
+
+    transition: all 0.25s ease;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    border-color: #c5d6f5;
+    box-shadow: 0 12px 25px rgba(30, 60, 110, 0.08);
+}
+
+.job-card h3 {
+    font-size: 19px;
+    margin: 0 0 16px;
+    color: #192a49;
+    font-weight: 800;
+}
+
+.job-card p {
+    color: #68758b;
+    font-size: 13px;
+    margin: 11px 0;
+    line-height: 1.6;
+}
+
+.job-card p strong {
+    color: #35445e;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   9. APPLICATION STATUS BADGES
+========================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.status-applied {
+    background: #edf3ff;
+    color: #3268d8;
+}
+
+.status-interview {
+    background: #fff5df;
+    color: #b77913;
+}
+
+.status-accepted {
+    background: #e6f8ee;
+    color: #218653;
+}
+
+.status-rejected {
+    background: #ffeded;
+    color: #d14343;
+}
+
+
+/* =========================================
+   10. JOB CARD ACTIONS
+========================================= */
+
+.job-actions {
+    display: flex;
+    gap: 9px;
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top: 1px solid #edf0f5;
+}
+
+.job-actions button {
+    padding: 10px 14px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #d14343;
+}
+
+.delete-button:hover {
+    background: #ffe0e0;
+}
+
+.edit-button {
+    background: #edf3ff;
+    color: #3268d8;
+}
+
+.edit-button:hover {
+    background: #dfeaff;
+}
+
+
+/* =========================================
+   11. EMPTY SEARCH RESULTS
+========================================= */
+
+.empty-state {
+    grid-column: 1 / -1;
+
+    text-align: center;
+    padding: 45px 15px;
+
+    color: #8490a4;
+
+    background: #fafbfe;
+    border: 1px dashed #dce3ef;
+    border-radius: 13px;
+}
+
+.empty-state h3 {
+    color: #35445e;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   12. STATISTICS
+========================================= */
+
+.applications-panel .jobs-grid .job-card {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+}
+
+.applications-panel .jobs-grid .job-card h2 {
+    font-size: 30px;
+    color: #3268d8;
+    margin: 10px 0 0;
+    font-weight: 800;
+}
+
+.applications-panel .jobs-grid .job-card > p:first-child {
+    font-weight: 700;
+    color: #7183a5;
+}
+
+
+/* =========================================
+   13. RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .toolbar-group:first-child {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .app-shell {
+        width: 92%;
+        margin: 20px auto;
+    }
+
+    .top-header {
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .top-header h1 {
+        font-size: 23px;
+    }
+
+    .header-subtitle {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .header-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+    }
+
+    .form-panel,
+    .applications-panel {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .application-form {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full-width,
+    .form-actions {
+        grid-column: auto;
+    }
+
+    .jobs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar-group:first-child {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================================
+   15. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 420px) {
+
+    .top-header {
+        padding: 22px 18px;
+    }
+
+    .header-icon {
+        display: none;
+    }
+
+    .top-header h1 {
+        font-size: 21px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .form-panel,
+    .applications-panel {
+        padding: 17px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .job-actions {
+        flex-wrap: wrap;
+    }
+
+    .job-actions button {
+        flex: 1;
+    }
+
+}
